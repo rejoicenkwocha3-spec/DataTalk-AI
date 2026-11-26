@@ -82,82 +82,11 @@ export default function HomePage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/signup" className="bg-[#087BFF] hover:bg-[#0668d6] text-white font-space font-semibold px-8 py-4 rounded-lg transition-colors inline-flex items-center justify-center gap-2">
-                Start for Free <ArrowRight size={18} />
+                Get Started <ArrowRight size={18} />
               </Link>
-              <Link href="/platform" className="bg-[#101A42] border border-[rgba(0,212,255,0.22)] text-white font-space font-semibold px-8 py-4 rounded-lg hover:border-[#00D4FF]/50 transition-colors text-center">
-                Explore the Platform
+              <Link href="/login" className="bg-[#101A42] border border-[rgba(0,212,255,0.22)] text-white font-space font-semibold px-8 py-4 rounded-lg hover:border-[#00D4FF]/50 transition-colors text-center">
+                Sign In
               </Link>
-            </div>
-          </div>
-
-          {/* Dashboard preview */}
-          <div className="mt-20 rounded-2xl border border-[rgba(0,212,255,0.22)] overflow-hidden glow-cyan">
-            <div className="bg-[#0B1035] px-5 py-3 flex items-center gap-2 border-b border-[rgba(0,212,255,0.14)]">
-              <div className="w-3 h-3 rounded-full bg-red-400/70"></div>
-              <div className="w-3 h-3 rounded-full bg-yellow-400/70"></div>
-              <div className="w-3 h-3 rounded-full bg-green-400/70"></div>
-              <span className="ml-3 text-[#A7B2CC] text-xs font-inter">DataTalk AI: Business Intelligence</span>
-            </div>
-            <div className="flex h-[380px] lg:h-[460px] bg-[#070A27]">
-              {/* Sidebar */}
-              <div className="w-52 bg-[#0B1035] border-r border-[rgba(0,212,255,0.14)] p-4 hidden sm:block">
-                <div className="flex items-center gap-2 mb-6">
-                  <div className="w-7 h-7 bg-[#087BFF] rounded-lg flex items-center justify-center">
-                    <span className="text-white text-xs font-bold font-mono">D</span>
-                  </div>
-                  <span className="font-space font-semibold text-white text-sm">Acme Corp</span>
-                </div>
-                {["Overview", "AI Analyst", "Data Sources", "Dashboards", "Reports", "Saved Insights", "Settings"].map((item, i) => (
-                  <div key={item} className={`px-3 py-2 rounded-lg text-xs font-inter mb-0.5 cursor-default ${i === 1 ? "bg-[#087BFF]/20 text-[#00D4FF]" : "text-[#A7B2CC] hover:bg-[#101A42]"}`}>
-                    {item}
-                  </div>
-                ))}
-              </div>
-
-              {/* Main */}
-              <div className="flex-1 p-5 overflow-hidden">
-                <div className="mb-5">
-                  <p className="text-[#A7B2CC] text-xs font-inter mb-1">AI Analyst</p>
-                  <h3 className="font-space font-semibold text-white">Ask your data anything</h3>
-                </div>
-                <div className="space-y-3 mb-4">
-                  <div className="bg-[#101A42] border border-[rgba(0,212,255,0.14)] rounded-xl p-3.5">
-                    <p className="text-xs font-inter text-[#A7B2CC]">What were total sales this month?</p>
-                  </div>
-                  <div className="bg-[#0B1035] border border-[rgba(0,212,255,0.22)] rounded-xl p-3.5">
-                    <p className="text-xs font-inter text-[#00D4FF] mb-2">Total sales for November 2026: <span className="font-mono font-semibold text-white">$284,500</span></p>
-                    <div className="flex gap-1 items-end h-10">
-                      {[40, 55, 35, 70, 60, 85, 90].map((h, i) => (
-                        <div key={i} className="flex-1 rounded-sm" style={{ height: `${h}%`, background: `rgba(0,212,255,${0.3 + h/200})` }}></div>
-                      ))}
-                    </div>
-                    <p className="text-[10px] font-inter text-[#A7B2CC] mt-1.5">12.4% increase vs. October. Source: Sales DB</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2 bg-[#101A42] border border-[rgba(0,212,255,0.22)] rounded-xl px-4 py-3">
-                  <input readOnly className="flex-1 bg-transparent text-[#A7B2CC] text-xs font-inter outline-none" placeholder="Ask anything about your business data..." />
-                  <div className="w-6 h-6 rounded-lg bg-[#087BFF] flex items-center justify-center">
-                    <ArrowRight size={12} className="text-white" />
-                  </div>
-                </div>
-              </div>
-
-              {/* Metrics panel */}
-              <div className="w-56 border-l border-[rgba(0,212,255,0.14)] bg-[#0B1035] p-4 hidden lg:block">
-                <p className="text-[#A7B2CC] text-xs font-inter mb-4">Business Overview</p>
-                {[
-                  { label: "Total Revenue",    val: "$284.5K", change: "+12.4%", up: true },
-                  { label: "Active Customers", val: "1,842",   change: "+8.1%",  up: true },
-                  { label: "Avg. Order Value", val: "$154",    change: "-2.3%",  up: false },
-                  { label: "Conv. Rate",       val: "3.4%",    change: "+0.5%",  up: true },
-                ].map((m) => (
-                  <div key={m.label} className="bg-[#101A42] border border-[rgba(0,212,255,0.14)] rounded-xl p-3 mb-2">
-                    <p className="text-[#A7B2CC] text-[10px] font-inter mb-1">{m.label}</p>
-                    <p className="font-space font-semibold text-white text-sm">{m.val}</p>
-                    <p className={`text-[10px] font-inter mt-0.5 ${m.up ? "text-green-400" : "text-red-400"}`}>{m.change}</p>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </div>
@@ -369,8 +298,8 @@ export default function HomePage() {
             <Link href="/signup" className="bg-[#087BFF] hover:bg-[#0668d6] text-white font-space font-semibold px-8 py-4 rounded-lg transition-colors inline-flex items-center justify-center gap-2">
               Get Started <ArrowRight size={18} />
             </Link>
-            <Link href="/platform" className="card-bg border border-[rgba(0,212,255,0.22)] text-white font-space font-semibold px-8 py-4 rounded-lg hover:border-[#00D4FF]/50 transition-colors text-center">
-              Explore the Platform
+            <Link href="/login" className="card-bg border border-[rgba(0,212,255,0.22)] text-white font-space font-semibold px-8 py-4 rounded-lg hover:border-[#00D4FF]/50 transition-colors text-center">
+              Sign In
             </Link>
           </div>
         </div>
